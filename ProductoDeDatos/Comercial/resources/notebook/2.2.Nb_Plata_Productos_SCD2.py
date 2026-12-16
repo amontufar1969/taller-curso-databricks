@@ -49,8 +49,10 @@ df_sin_nulos = df_renombrado.filter(
     F.col("ProductoId").isNotNull() & (F.col("ProductoId") != "")
 )
 
+df_precio_mayor_cero = df_sin_nulos.filter(F.col("Precio") > 0)
+
 df_paso_python = (
-    df_sin_nulos
+    df_precio_mayor_cero
         .withColumn("Nombre", F.initcap(F.trim("Nombre")))
         .withColumn("Categoria", F.initcap(F.trim("Categoria")))
         .withColumn("Precio", F.initcap(F.trim("Precio")))  
