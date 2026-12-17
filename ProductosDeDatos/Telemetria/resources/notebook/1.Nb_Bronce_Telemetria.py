@@ -9,10 +9,6 @@
 # MAGIC **Escribe:** `{catalogo}.bronce.lecturas`
 # MAGIC
 # MAGIC **Prerrequisito:** haber ejecutado `0.Nb_Configuracion`.
-# MAGIC
-# MAGIC A diferencia de Comercial (`COPY INTO`), aquí usamos Structured Streaming con `readStream` sobre
-# MAGIC el volumen: `trigger(availableNow=True)` procesa los archivos nuevos y termina, y el checkpoint
-# MAGIC asegura que cada archivo entra una sola vez.
 
 # COMMAND ----------
 

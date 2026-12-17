@@ -9,9 +9,6 @@
 # MAGIC
 # MAGIC Este notebook crea los **contenedores** del producto Telemetría. Se ejecuta **una sola vez** (si lo
 # MAGIC vuelves a ejecutar no pasa nada: todo usa `IF NOT EXISTS`).
-# MAGIC
-# MAGIC `bronce.lecturas` no se crea aquí: la crea `1.Nb_Bronce_Telemetria` la primera vez que escribe.
-# MAGIC `plata.lecturas` sí se crea aquí, con su esquema en PascalCase y `COMMENT`.
 
 # COMMAND ----------
 

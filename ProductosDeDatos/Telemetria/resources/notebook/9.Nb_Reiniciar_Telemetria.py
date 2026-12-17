@@ -25,6 +25,40 @@ confirmar = dbutils.widgets.get("confirmar").strip()
 
 # COMMAND ----------
 
+# MAGIC %md
+# MAGIC Validaciones
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT 'bronce.lecturas (filas)' AS Metrica, CAST(COUNT(*) AS STRING) AS Valor FROM telemetria.bronce.lecturas
+# MAGIC UNION ALL
+# MAGIC SELECT 'plata.lecturas (filas)',                      CAST(COUNT(*) AS STRING) FROM telemetria.plata.lecturas
+# MAGIC UNION ALL
+# MAGIC SELECT 'plata.lecturas (descartadas, bronce - plata)', CAST((SELECT COUNT(*) FROM telemetria.bronce.lecturas) - (SELECT COUNT(*) FROM telemetria.plata.lecturas) AS STRING)
+# MAGIC UNION ALL
+# MAGIC SELECT 'plata.lecturas en Alerta (Temperatura > 30)',  CAST(COUNT(*) AS STRING) FROM telemetria.plata.lecturas WHERE EstadoTermico = 'Alerta'
+# MAGIC UNION ALL
+# MAGIC SELECT 'oro.ultima_lectura_dispositivo (filas)',       CAST(COUNT(*) AS STRING) FROM telemetria.oro.ultima_lectura_dispositivo
+# MAGIC ORDER BY Metrica;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT DispositivoId, COUNT(*) AS Lecturas
+# MAGIC FROM telemetria.plata.lecturas
+# MAGIC GROUP BY DispositivoId
+# MAGIC ORDER BY DispositivoId;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT *
+# MAGIC FROM telemetria.oro.ultima_lectura_dispositivo
+# MAGIC ORDER BY DispositivoId;
+
+# COMMAND ----------
+
 if confirmar != "SI":
     dbutils.notebook.exit("Nada que hacer: pon confirmar = SI para reiniciar.")
 

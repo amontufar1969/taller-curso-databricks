@@ -24,7 +24,7 @@ catalogo = dbutils.widgets.get("catalogo").strip()
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC Función que se aplica a cada micro-batch: limpieza, filtro de rango, deduplicado y MERGE
+# MAGIC Función que se aplica a cada micro-batch: limpieza, filtro de rango, duplicado y MERGE
 
 # COMMAND ----------
 
