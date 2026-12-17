@@ -1,0 +1,57 @@
+resources:
+  jobs:
+    Job_Comercial:
+      name: Job_Comercial
+      email_notifications:
+        on_failure:
+          - amontufar@gmail.com
+      tasks:
+        - task_key: 1_Nb_Bronce_Comercial
+          notebook_task:
+            notebook_path: /Workspace/Users/amontufar@gmail.com/taller-curso-databricks/ProductosDeDatos/Comercial/resources/notebook/1.Nb_Bronce_Comercial
+            source: WORKSPACE
+        - task_key: 2_1_Nb_Plata_Clientes_SCD2
+          depends_on:
+            - task_key: 1_Nb_Bronce_Comercial
+          notebook_task:
+            notebook_path: /Workspace/Users/amontufar@gmail.com/taller-curso-databricks/ProductosDeDatos/Comercial/resources/notebook/2.1.Nb_Plata_Clientes_SCD2
+            source: WORKSPACE
+        - task_key: 2_2_Nb_Plata_Productos_SCD2
+          depends_on:
+            - task_key: 1_Nb_Bronce_Comercial
+          notebook_task:
+            notebook_path: /Workspace/Users/amontufar@gmail.com/taller-curso-databricks/ProductosDeDatos/Comercial/resources/notebook/2.2.Nb_Plata_Productos_SCD2
+            source: WORKSPACE
+        - task_key: 2_3_Nb_Plata_Ventas
+          depends_on:
+            - task_key: 2_2_Nb_Plata_Productos_SCD2
+            - task_key: 2_1_Nb_Plata_Clientes_SCD2
+          notebook_task:
+            notebook_path: /Workspace/Users/amontufar@gmail.com/taller-curso-databricks/ProductosDeDatos/Comercial/resources/notebook/2.3.Nb_Plata_Ventas
+            source: WORKSPACE
+        - task_key: 3_Nb_Oro_Comercial
+          depends_on:
+            - task_key: 2_3_Nb_Plata_Ventas
+          notebook_task:
+            notebook_path: /Workspace/Users/amontufar@gmail.com/taller-curso-databricks/ProductosDeDatos/Comercial/resources/notebook/3.Nb_Oro_Comercial
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: landing_ventas
+          default: ventas
+        - name: landing_clientes
+          default: clientes
+        - name: landing_productos
+          default: productos
+        - name: landing_archivos
+          default: archivos
+        - name: catalogo
+          default: comercial
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/amontufar@gmail.com
+      triggers:
+        - pause_status: UNPAUSED
+          schedule:
+            quartz_cron_expression: 0 0 6 * * ?
+            timezone_id: America/Mexico_City

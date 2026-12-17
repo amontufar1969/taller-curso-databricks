@@ -56,6 +56,10 @@ catalogo          = dbutils.widgets.get("catalogo").strip()
 
 # COMMAND ----------
 
+df_copy_clientes = _sqldf
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC Carga Productos
 
@@ -80,6 +84,10 @@ catalogo          = dbutils.widgets.get("catalogo").strip()
 
 # COMMAND ----------
 
+df_copy_productos = _sqldf
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC Carga Ventas
 
@@ -101,3 +109,24 @@ catalogo          = dbutils.widgets.get("catalogo").strip()
 # MAGIC    PATTERN = \'ventas_*.csv\'
 # MAGIC    FORMAT_OPTIONS (\'header\' = \'true\')';
 # MAGIC
+
+# COMMAND ----------
+
+df_copy_ventas = _sqldf
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC Publicamos cuántos archivos se cargaron, para que el Job decida con una tarea If/else si corre plata y oro
+
+# COMMAND ----------
+
+archivos_cargados = (
+    df_copy_clientes.first()["num_affected_rows"]
+    + df_copy_productos.first()["num_affected_rows"]
+    + df_copy_ventas.first()["num_affected_rows"]
+)
+
+dbutils.jobs.taskValues.set(key="archivos_cargados", value=archivos_cargados)
+
+print(f"Archivos cargados en esta ejecucion: {archivos_cargados}")
