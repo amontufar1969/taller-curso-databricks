@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Taller 1 · Notebook 3 — Capa Oro: métricas comerciales
 # MAGIC **Producto de datos:** Clientes, Productos y Ventas · **Lee:** `comercial.plata.ventas`,

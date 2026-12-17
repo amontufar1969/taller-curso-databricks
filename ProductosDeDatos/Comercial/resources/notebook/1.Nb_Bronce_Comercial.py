@@ -1,7 +1,8 @@
 # Databricks notebook source
-
-# COMMAND ----------
-
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Taller 1 · Notebook 1 — Capa Bronce: ingesta de clientes, productos y ventas
 # MAGIC **Producto de datos:** Clientes, Productos y Ventas · **Lee:** `/Volumes/{catalogo}/landing/{landing_archivos}/` · **Escribe:** `{catalogo}.bronce.clientes, productos, ventas`
@@ -37,22 +38,21 @@ catalogo          = dbutils.widgets.get("catalogo").strip()
 
 # COMMAND ----------
 
-%sql
-EXECUTE IMMEDIATE
-  'COPY INTO '
-  || :catalogo || '.bronce.clientes
-   FROM (
-     SELECT cliente_id, nombre, email, ciudad, segmento,
-            CAST(fecha_actualizacion AS TIMESTAMP) AS fecha_actualizacion,
-            _metadata.file_name AS _archivo,
-            current_timestamp() AS _fecha_ingesta
-     FROM '
-  || quote('/Volumes/' || :catalogo || '/landing/' || :landing_archivos || '/' || :landing_clientes || '/') ||
-  '
-   )
-   FILEFORMAT = CSV
-   PATTERN = \'clientes_*.csv\'
-   FORMAT_OPTIONS (\'header\' = \'true\')';
+# MAGIC %sql
+# MAGIC EXECUTE IMMEDIATE
+# MAGIC   'COPY INTO '
+# MAGIC   || :catalogo || '.bronce.clientes
+# MAGIC    FROM (
+# MAGIC      SELECT *,
+# MAGIC             _metadata.file_name AS _archivo,
+# MAGIC             current_timestamp() AS _fecha_ingesta
+# MAGIC      FROM '
+# MAGIC   || quote('/Volumes/' || :catalogo || '/landing/' || :landing_archivos || '/' || :landing_clientes || '/') ||
+# MAGIC   '
+# MAGIC    )
+# MAGIC    FILEFORMAT = CSV
+# MAGIC    PATTERN = \'clientes_*.csv\'
+# MAGIC    FORMAT_OPTIONS (\'header\' = \'true\')';
 
 # COMMAND ----------
 
@@ -61,25 +61,22 @@ EXECUTE IMMEDIATE
 
 # COMMAND ----------
 
-%sql
-EXECUTE IMMEDIATE
-  'COPY INTO '
-  || :catalogo || '.bronce.productos
-   FROM (
-     SELECT producto_id, nombre, categoria, 
-            CAST(precio AS DECIMAL(12,2)) AS precio,
-            marca,
-            CAST(fecha_actualizacion AS TIMESTAMP) AS fecha_actualizacion,
-            _metadata.file_name AS _archivo,
-            current_timestamp() AS _fecha_ingesta
-     FROM '
-  || quote('/Volumes/' || :catalogo || '/landing/' || :landing_archivos || '/' || :landing_productos || '/') ||
-  '
-   )
-   FILEFORMAT = CSV
-   PATTERN = \'productos_*.csv\'
-   FORMAT_OPTIONS (\'header\' = \'true\',\'mergeSchema\' = \'true\')
-   COPY_OPTIONS (\'mergeSchema\' = \'true\')';
+# MAGIC %sql
+# MAGIC EXECUTE IMMEDIATE
+# MAGIC   'COPY INTO '
+# MAGIC   || :catalogo || '.bronce.productos
+# MAGIC    FROM (
+# MAGIC      SELECT *,
+# MAGIC             _metadata.file_name AS _archivo,
+# MAGIC             current_timestamp() AS _fecha_ingesta
+# MAGIC      FROM '
+# MAGIC   || quote('/Volumes/' || :catalogo || '/landing/' || :landing_archivos || '/' || :landing_productos || '/') ||
+# MAGIC   '
+# MAGIC    )
+# MAGIC    FILEFORMAT = CSV
+# MAGIC    PATTERN = \'productos_*.csv\'
+# MAGIC    FORMAT_OPTIONS (\'header\' = \'true\',\'mergeSchema\' = \'true\')
+# MAGIC    COPY_OPTIONS (\'mergeSchema\' = \'true\')';
 
 # COMMAND ----------
 
@@ -88,21 +85,19 @@ EXECUTE IMMEDIATE
 
 # COMMAND ----------
 
-%sql
-EXECUTE IMMEDIATE
-  'COPY INTO '
-  || :catalogo || '.bronce.ventas
-   FROM (
-     SELECT venta_id, CAST(fecha_venta AS TIMESTAMP) AS fecha_venta,
-            cliente_id, producto_id,
-            CAST(cantidad AS INT) AS cantidad,
-            _metadata.file_name AS _archivo,
-            current_timestamp() AS _fecha_ingesta
-     FROM '
-  || quote('/Volumes/' || :catalogo || '/landing/' || :landing_archivos || '/' || :landing_ventas || '/') ||
-  '
-   )
-   FILEFORMAT = CSV
-   PATTERN = \'ventas_*.csv\'
-   FORMAT_OPTIONS (\'header\' = \'true\')';
-
+# MAGIC %sql
+# MAGIC EXECUTE IMMEDIATE
+# MAGIC   'COPY INTO '
+# MAGIC   || :catalogo || '.bronce.ventas
+# MAGIC    FROM (
+# MAGIC      SELECT *,
+# MAGIC             _metadata.file_name AS _archivo,
+# MAGIC             current_timestamp() AS _fecha_ingesta
+# MAGIC      FROM '
+# MAGIC   || quote('/Volumes/' || :catalogo || '/landing/' || :landing_archivos || '/' || :landing_ventas || '/') ||
+# MAGIC   '
+# MAGIC    )
+# MAGIC    FILEFORMAT = CSV
+# MAGIC    PATTERN = \'ventas_*.csv\'
+# MAGIC    FORMAT_OPTIONS (\'header\' = \'true\')';
+# MAGIC

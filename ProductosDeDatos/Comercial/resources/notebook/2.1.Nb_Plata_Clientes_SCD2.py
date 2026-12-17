@@ -1,7 +1,8 @@
 # Databricks notebook source
-
-# COMMAND ----------
-
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Taller 1 · Notebook 2 — Capa Plata: limpieza de clientes
 # MAGIC **Producto de datos:** Clientes · **Lee:** `comercial.bronce.clientes` · **Escribe:** `comercial.plata.clientes_scd2`

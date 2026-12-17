@@ -1,7 +1,8 @@
 # Databricks notebook source
-
-# COMMAND ----------
-
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Taller 1 · Notebook 0 — Configuración: fuente externa y lakehouse
 # MAGIC **Producto de datos:** Clientes, Productos y Ventas
@@ -63,12 +64,12 @@ dbutils.fs.mkdirs(f"/Volumes/{catalogo}/landing/{landing_archivos}/{landing_prod
 
 # COMMAND ----------
 
-%sql
-CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.clientes') (cliente_id STRING, nombre STRING, email STRING, ciudad STRING, segmento STRING, fecha_actualizacion TIMESTAMP, _archivo STRING, _fecha_ingesta TIMESTAMP);
-
-CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.productos') (producto_id STRING, nombre STRING, categoria STRING, precio DECIMAL(12,2), marca STRING,fecha_actualizacion TIMESTAMP, _archivo STRING, _fecha_ingesta TIMESTAMP);
-
-CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.ventas') (venta_id STRING, fecha_venta TIMESTAMP, cliente_id STRING, producto_id STRING, cantidad INT, _archivo STRING, _fecha_ingesta TIMESTAMP);
+# MAGIC %sql
+# MAGIC CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.clientes') (cliente_id STRING, nombre STRING, email STRING, ciudad STRING, segmento STRING, fecha_actualizacion STRING, _archivo STRING, _fecha_ingesta TIMESTAMP);
+# MAGIC
+# MAGIC CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.productos') (producto_id STRING, nombre STRING, categoria STRING, precio STRING, marca STRING,fecha_actualizacion STRING, _archivo STRING, _fecha_ingesta TIMESTAMP);
+# MAGIC
+# MAGIC CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.ventas') (venta_id STRING, fecha_venta STRING, cliente_id STRING, producto_id STRING, cantidad STRING, _archivo STRING, _fecha_ingesta TIMESTAMP);
 
 # COMMAND ----------
 
@@ -77,52 +78,52 @@ CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.bronce.ventas') (venta_id S
 
 # COMMAND ----------
 
-%sql
-CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.plata.clientes_scd2') (
-  ClienteId          STRING COMMENT 'Identificador del cliente',
-  Nombre             STRING COMMENT 'Nombre del cliente',
-  Email              STRING COMMENT 'Correo electrónico del cliente',
-  Ciudad             STRING COMMENT 'Ciudad de residencia del cliente',
-  Segmento           STRING COMMENT 'Segmento al que pertenece el cliente',
-  FechaActualizacion TIMESTAMP COMMENT 'Fecha de actualización',
-  FechaInicio        TIMESTAMP COMMENT 'Fecha de inicio del registro',
-  FechaFin           TIMESTAMP COMMENT 'Fecha inicio siguiente versión',
-  EsActual           BOOLEAN COMMENT 'Indica si es la versión actual'
-)
-CLUSTER BY AUTO
-COMMENT 'Catálogo de clientes';
+# MAGIC %sql
+# MAGIC CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.plata.clientes_scd2') (
+# MAGIC   ClienteId          STRING COMMENT 'Identificador del cliente',
+# MAGIC   Nombre             STRING COMMENT 'Nombre del cliente',
+# MAGIC   Email              STRING COMMENT 'Correo electrónico del cliente',
+# MAGIC   Ciudad             STRING COMMENT 'Ciudad de residencia del cliente',
+# MAGIC   Segmento           STRING COMMENT 'Segmento al que pertenece el cliente',
+# MAGIC   FechaActualizacion TIMESTAMP COMMENT 'Fecha de actualización',
+# MAGIC   FechaInicio        TIMESTAMP COMMENT 'Fecha de inicio del registro',
+# MAGIC   FechaFin           TIMESTAMP COMMENT 'Fecha inicio siguiente versión',
+# MAGIC   EsActual           BOOLEAN COMMENT 'Indica si es la versión actual'
+# MAGIC )
+# MAGIC CLUSTER BY AUTO
+# MAGIC COMMENT 'Catálogo de clientes';
 
 # COMMAND ----------
 
-%sql
-CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.plata.productos_scd2') (
-  ProductoId  STRING       COMMENT 'Identificador del producto',
-  Nombre      STRING       COMMENT 'Nombre del producto',
-  Categoria   STRING       COMMENT 'Categoría del producto',
-  Precio      DECIMAL(12,2) COMMENT 'Precio del producto',
-  Marca       STRING       COMMENT 'Marca del producto',
-  FechaActualizacion TIMESTAMP COMMENT 'Fecha de actualización del producto',
-  FechaInicio  TIMESTAMP COMMENT 'Fecha de inicio del registro',
-  FechaFin TIMESTAMP COMMENT 'Fecha inicio siguiente versión',
-  EsActual BOOLEAN COMMENT 'Indica si es la versión actual'
-)
-CLUSTER BY AUTO
-COMMENT 'Catálogo de productos';
+# MAGIC %sql
+# MAGIC CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.plata.productos_scd2') (
+# MAGIC   ProductoId  STRING       COMMENT 'Identificador del producto',
+# MAGIC   Nombre      STRING       COMMENT 'Nombre del producto',
+# MAGIC   Categoria   STRING       COMMENT 'Categoría del producto',
+# MAGIC   Precio      DECIMAL(12,2) COMMENT 'Precio del producto',
+# MAGIC   Marca       STRING       COMMENT 'Marca del producto',
+# MAGIC   FechaActualizacion TIMESTAMP COMMENT 'Fecha de actualización del producto',
+# MAGIC   FechaInicio  TIMESTAMP COMMENT 'Fecha de inicio del registro',
+# MAGIC   FechaFin TIMESTAMP COMMENT 'Fecha inicio siguiente versión',
+# MAGIC   EsActual BOOLEAN COMMENT 'Indica si es la versión actual'
+# MAGIC )
+# MAGIC CLUSTER BY AUTO
+# MAGIC COMMENT 'Catálogo de productos';
 
 # COMMAND ----------
 
-%sql
-CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.plata.ventas') (
-  VentaId     STRING       COMMENT 'Identificador de la venta',
-  ClienteId   STRING       COMMENT 'Identificador del cliente',
-  ProductoId  STRING       COMMENT 'Identificador del producto',
-  FechaVenta  TIMESTAMP COMMENT 'Fecha de la venta',
-  Cantidad    INTEGER      COMMENT 'Cantidad vendida',
-  PrecioUnitario DECIMAL(10,2) COMMENT 'Precio del producto vigente en la fecha de la venta',
-  Monto          DECIMAL(10,2) COMMENT 'Cantidad * PrecioUnitario',
-  Ciudad         STRING        COMMENT 'Ciudad del cliente vigente en la fecha de la venta',
-  Segmento       STRING        COMMENT 'Segmento del cliente vigente en la fecha de la venta'
-)
-CLUSTER BY AUTO
-COMMENT 'Ventas';
-
+# MAGIC %sql
+# MAGIC CREATE TABLE IF NOT EXISTS IDENTIFIER(:catalogo || '.plata.ventas') (
+# MAGIC   VentaId     STRING       COMMENT 'Identificador de la venta',
+# MAGIC   ClienteId   STRING       COMMENT 'Identificador del cliente',
+# MAGIC   ProductoId  STRING       COMMENT 'Identificador del producto',
+# MAGIC   FechaVenta  TIMESTAMP COMMENT 'Fecha de la venta',
+# MAGIC   Cantidad    INTEGER      COMMENT 'Cantidad vendida',
+# MAGIC   PrecioUnitario DECIMAL(10,2) COMMENT 'Precio del producto vigente en la fecha de la venta',
+# MAGIC   Monto          DECIMAL(10,2) COMMENT 'Cantidad * PrecioUnitario',
+# MAGIC   Ciudad         STRING        COMMENT 'Ciudad del cliente vigente en la fecha de la venta',
+# MAGIC   Segmento       STRING        COMMENT 'Segmento del cliente vigente en la fecha de la venta'
+# MAGIC )
+# MAGIC CLUSTER BY AUTO
+# MAGIC COMMENT 'Ventas';
+# MAGIC
